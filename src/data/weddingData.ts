@@ -151,8 +151,4 @@ export const guestFaqs = [
     question: "What events are planned?",
     answer: "Please see the schedule for the listed ceremonies and meals."
   },
-  {
-    question: "How do I submit my RSVP?",
-    answer: "Click the 'RSVP' button anywhere on this page and submit the form."
-  }
 ];

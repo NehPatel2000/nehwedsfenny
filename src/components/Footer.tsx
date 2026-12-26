@@ -1,53 +1,29 @@
 import React from 'react';
-import { Heart, Send, Github, Sparkles } from 'lucide-react';
-import { GaneshIcon } from './GaneshIcon';
 import { WeddingDetails } from '../types';
 
 interface FooterProps {
   details: WeddingDetails;
-  onOpenRsvp: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ details, onOpenRsvp }) => {
+export const Footer: React.FC<FooterProps> = ({ details }) => {
   return (
-    <footer className="bg-[#F4EBDD] text-[#493A36] py-16 px-4 sm:px-6 lg:px-8 border-t border-[#92916F]/40 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto text-center space-y-8 relative z-10">
-        
-        {/* Sanskrit Blessing Header */}
-        <div className="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-[#FBF7ED] border border-[#92916F]/40 text-[#8D293C] text-[10px]">
-          <GaneshIcon className="w-4 h-4 text-[#92916F]" />
-          <span className="font-serif-display font-bold uppercase tracking-[0.25em]">
-            || Shree Ganeshay Namah ||
-          </span>
-          <GaneshIcon className="w-4 h-4 text-[#92916F]" />
-        </div>
-
-        {/* Couple Names */}
-        <div className="space-y-2">
-          <h3 className="font-serif-display text-4xl sm:text-5xl font-bold text-[#493A36] tracking-tight">
+    <footer className="px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8">
+      <div className="mx-auto w-full max-w-[675px] rounded-[1.5rem] border border-[#D5B875] bg-last-card p-2.5 shadow-[0_20px_55px_-35px_rgba(73,24,32,0.6)] aspect-[675/1200]">
+        <div className="relative mx-auto flex h-full w-full max-w-[520px] flex-col justify-center overflow-hidden rounded-[1rem] px-5 py-8 text-center sm:px-10">
+          <div className="mb-5 inline-flex items-center justify-center self-center rounded-full border border-[#A52A3A]/25 bg-[#F1E4E2] px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-[#A52A3A]">
+            With love and gratitude
+          </div>
+          <h2 className="font-serif-display text-4xl font-bold leading-tight text-[#493A36] sm:text-5xl">
+            We hope you can make it
+          </h2>
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#675A53] sm:text-base">
+            It would mean so much to celebrate these special days together. We can&apos;t wait to share them with you.
+          </p>
+          <div className="mx-auto my-6 h-px w-20 bg-[#A52A3A]/40" />
+          <p className="font-serif-display text-2xl italic text-[#A52A3A] sm:text-3xl">
             {details.groomName} & {details.brideName}
-          </h3>
-          <p className="text-[#92916F] text-[10px] uppercase tracking-[0.25em] font-bold">
-            {details.displayDateRange} • {details.primaryLocation}
           </p>
         </div>
-
-        {/* Quick Footer Links */}
-        <div className="flex flex-wrap items-center justify-center gap-6 text-[11px] text-[#675A53] font-medium uppercase tracking-wider">
-          <a href="#schedule" className="hover:text-[#92916F] transition-colors">
-            Schedule (Day 1 & Day 2)
-          </a>
-          <span className="text-[#92916F]">•</span>
-          <button onClick={onOpenRsvp} className="hover:text-[#A52A3A] transition-colors underline decoration-[#A52A3A] underline-offset-4 font-bold text-[#493A36]">
-            RSVP
-          </button>
-        </div>
-
-        <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#92916F]/50 to-transparent mx-auto my-4" />
-
-        <p className="text-[#675A53] text-xs font-light max-w-md mx-auto leading-relaxed">
-          We look forward to celebrating this sacred milestone with our loved ones. With heart and gratitude, Neh & Fenny.
-        </p>
       </div>
     </footer>
   );

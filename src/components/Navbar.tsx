@@ -1,13 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Heart, Calendar, MapPin, BookOpen, Send, Settings, Menu, X, Sparkles } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { GaneshIcon } from './GaneshIcon';
-import confetti from 'canvas-confetti';
 
-interface NavbarProps {
-  onOpenRsvp: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenRsvp }) => {
+export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -22,20 +17,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRsvp }) => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const triggerConfetti = () => {
-    confetti({
-      particleCount: 50,
-      spread: 60,
-      origin: { y: 0.2 },
-      colors: ['#92916F', '#A52A3A', '#493A36', '#FBF7ED']
-    });
-  };
-
-  const handleRsvpClick = () => {
-    triggerConfetti();
-    onOpenRsvp();
-  };
 
   return (
     <header
@@ -66,13 +47,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRsvp }) => {
           >
             Schedule
           </a>
-          <button
-            onClick={handleRsvpClick}
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-[0.18em] text-[#FBF7ED] bg-[#A52A3A] hover:bg-[#871F30] border border-[#92916F]/40 shadow-sm transition-all transform active:scale-95"
-          >
-            <Send className="w-3.5 h-3.5" />
-            <span>RSVP</span>
-          </button>
         </div>
 
         {/* Mobile Hamburger Toggle */}
@@ -95,19 +69,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRsvp }) => {
           >
             Schedule (Day 1 & 2)
           </a>
-          
-          <div className="pt-3 flex flex-col gap-2.5">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleRsvpClick();
-              }}
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-lg text-xs font-bold uppercase tracking-[0.2em] text-[#FBF7ED] bg-[#A52A3A] shadow"
-            >
-              <Send className="w-4 h-4" />
-              <span>RSVP</span>
-            </button>
-          </div>
         </div>
       )}
     </header>

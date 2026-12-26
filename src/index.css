@@ -33,6 +33,81 @@ body {
   background-size: 24px 24px;
 }
 
+.bg-wedding-card-pattern {
+  background-color: #76202e;
+  background-image:
+    url('/indian-floral-tile.svg'),
+    radial-gradient(circle at 1px 1px, rgba(255, 244, 221, 0.2) 1px, transparent 1.7px),
+    repeating-linear-gradient(45deg, transparent 0 12px, rgba(255, 244, 221, 0.045) 12px 13px);
+  background-size: 160px 160px, 16px 16px, 26px 26px;
+  background-repeat: repeat;
+}
+
+.bg-wedding-card-image {
+  background-color: #FFFDF7;
+  background-image: url('/wedding-card-background.jpeg');
+  background-position: center 58%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.bg-first-card,
+.bg-day-one-card,
+.bg-day-two-card,
+.bg-last-card {
+  background-color: #fffdf7;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.bg-first-card {
+  background-image: url('/first_card.jpeg');
+}
+
+.bg-day-one-card {
+  background-image: url('/day_1.jpeg');
+}
+
+.bg-day-two-card {
+  background-image: url('/day_2.jpg');
+}
+
+.bg-last-card {
+  background-image: url('/last_card.jpeg');
+}
+
+.schedule-event-strong {
+  -webkit-text-stroke: 0.35px currentColor;
+}
+
+.wedding-floral-mask {
+  mask-image: url('/rose-ornament.svg');
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-image: url('/rose-ornament.svg');
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+.schedule-timeline::before {
+  position: absolute;
+  top: 2.75rem;
+  bottom: 2.75rem;
+  left: 2.25rem;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(165, 42, 58, 0.32) 8%, rgba(165, 42, 58, 0.32) 92%, transparent);
+  content: "";
+}
+
+@media (min-width: 640px) {
+  .schedule-timeline::before {
+    left: 2.875rem;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

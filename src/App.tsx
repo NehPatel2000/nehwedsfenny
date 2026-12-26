@@ -1,9 +1,7 @@
 import React from "react";
 import { Navbar } from "./components/Navbar";
 import { Main } from "./components/Main";
-import { PhotoGallerySection } from "./components/PhotoGallerySection";
 import { ScheduleSection } from "./components/ScheduleSection";
-import { RsvpSection } from "./components/RsvpSection";
 import { RsvpPage } from "./components/RsvpPage";
 import { PublicRsvpPage } from "./components/PublicRsvpPage";
 import { AdminPage } from "./components/AdminPage";
@@ -26,36 +24,23 @@ export default function App() {
     return <RsvpPage token={invitationMatch?.[1] ?? ""} />;
   }
 
-  const handleOpenRsvpScroll = () => {
-    const rsvpElement = document.getElementById("rsvp");
-    if (rsvpElement) {
-      rsvpElement.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-[#FBF7ED] text-stone-800 font-sans-body">
       {/* Navigation Header */}
-      <Navbar
-        onOpenRsvp={handleOpenRsvpScroll}
-      />
+      <Navbar />
 
       {/* Main page header with countdown and blessing */}
-      <Main details={defaultWeddingDetails} onOpenRsvp={handleOpenRsvpScroll} />
-
-      <PhotoGallerySection />
+      <Main details={defaultWeddingDetails} />
 
       {/* Main Content Sections */}
       <main className="flex-1">
         {/* Two-day wedding schedule */}
         <ScheduleSection schedules={defaultSchedules} locationUrl={defaultVenues.day1.googleMapsUrl} />
 
-        <RsvpSection />
-
       </main>
 
       {/* Footer */}
-      <Footer details={defaultWeddingDetails} onOpenRsvp={handleOpenRsvpScroll} />
+      <Footer details={defaultWeddingDetails} />
     </div>
   );
 }
